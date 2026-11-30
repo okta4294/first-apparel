@@ -27,14 +27,6 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async rewrites() {
-    return [
-      {
-        source: "/favicon.ico",
-        destination: "/api/icon",
-      },
-    ];
-  },
   async headers() {
     return [
       {
