@@ -119,7 +119,7 @@ export async function Footer({
 
           {/* C2: Tautan Halaman */}
           <div className="md:col-span-2">
-            <h3 className="font-semibold text-sm text-[#F4F3EE] mb-4">Halaman</h3>
+            <p className="font-semibold text-sm text-[#F4F3EE] mb-4">Halaman</p>
             <ul className="space-y-3 text-[#C7D4CA]">
               <li>
                 <Link href="/" className="hover:text-[#A3E635] transition-colors">
@@ -141,7 +141,7 @@ export async function Footer({
 
           {/* C3: Kategori Olahraga */}
           <div className="md:col-span-3">
-            <h3 className="font-semibold text-sm text-[#F4F3EE] mb-4">Kategori Produk</h3>
+            <p className="font-semibold text-sm text-[#F4F3EE] mb-4">Kategori Produk</p>
             <ul className="space-y-3 text-[#C7D4CA]">
               {categories.length > 0 ? (
                 categories.map((category) => (
@@ -166,7 +166,7 @@ export async function Footer({
 
           {/* C4: Kontak & Lokasi Workshop */}
           <div className="md:col-span-3">
-            <h3 className="font-semibold text-sm text-[#F4F3EE] mb-4">Workshop &amp; Kontak</h3>
+            <p className="font-semibold text-sm text-[#F4F3EE] mb-4">Workshop &amp; Kontak</p>
             <ul className="space-y-3 text-[#C7D4CA]">
               <li>
                 <span className="block text-[#F4F3EE] font-medium mb-0.5">Alamat Workshop</span>

@@ -36,6 +36,7 @@ export async function loginAdminAction(
 
     const now = new Date();
     if (admin.lockedUntil && admin.lockedUntil > now) {
+      await comparePassword(password, DUMMY_PASSWORD_HASH);
       return {
         error: "Email atau kata sandi tidak sesuai.",
       };

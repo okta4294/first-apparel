@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { siteSettings } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { getAdminSession } from "@/lib/auth";
-import { sanitizeUploadThingUrl } from "@/lib/uploadthing-server";
+import { utapi, sanitizeUploadThingUrl } from "@/lib/uploadthing-server";
 import { normalizeWhatsappNumber } from "@/lib/public-data";
 import { revalidatePath, updateTag } from "next/cache";
 
@@ -92,6 +92,23 @@ export async function updateSettingsAction(formData: FormData) {
           updatedAt: new Date(),
         })
         .where(eq(siteSettings.id, 1));
+
+      const oldSettings = existing[0];
+      const activeKeys = new Set(
+        [logoKey, footerLogoKey, footerLogo2Key, sizeChartKey].filter(
+          (k): k is string => Boolean(k)
+        )
+      );
+      const keysToDelete = [
+        oldSettings.logoKey,
+        oldSettings.footerLogoKey,
+        oldSettings.footerLogo2Key,
+        oldSettings.sizeChartKey,
+      ].filter((k): k is string => typeof k === "string" && k.length > 0 && !activeKeys.has(k));
+
+      if (keysToDelete.length > 0) {
+        await utapi.deleteFiles(Array.from(new Set(keysToDelete)));
+      }
     } else {
       await db.insert(siteSettings).values({
         id: 1,

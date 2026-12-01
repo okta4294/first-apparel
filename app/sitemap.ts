@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
-import { getPublishedBlogs } from "@/lib/public-data";
+import { getAllActiveCatalogs, getPublishedBlogs } from "@/lib/public-data";
 import { getSiteUrl } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
-  const blogs = await getPublishedBlogs();
+  const [blogs, catalogs] = await Promise.all([
+    getPublishedBlogs(),
+    getAllActiveCatalogs(),
+  ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -40,5 +43,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...blogRoutes];
+  const catalogRoutes: MetadataRoute.Sitemap = catalogs.map((item) => ({
+    url: `${siteUrl}/katalog/${item.id}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...catalogRoutes, ...blogRoutes];
 }

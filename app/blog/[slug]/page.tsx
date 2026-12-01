@@ -20,9 +20,14 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const p = await getBlogBySlug(slug);
 
   if (p) {
+    const seoTitle =
+      p.title.length > 45 ? p.title : `${p.title} | First Apparel`;
     return {
-      title: `${p.title} | Blog First Apparel`,
+      title: seoTitle,
       description: p.excerpt,
+      alternates: {
+        canonical: `/blog/${p.slug}`,
+      },
       openGraph: {
         title: p.title,
         description: p.excerpt,

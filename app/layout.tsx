@@ -22,26 +22,31 @@ const archivo = Archivo({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: "First Apparel | Printing Jersey Kendal & Custom Jersey Olahraga",
+  title: "First Apparel | Konveksi & Printing Custom Jersey Olahraga",
   description:
-    "Jasa printing jersey Kendal & konveksi custom jersey futsal, sepak bola, e-sports, dan running. Cetak sublimasi tajam, bebas desain, tanpa minimum order.",
+    "Jasa printing & konveksi custom jersey futsal, sepak bola, badminton, basket, esports, dan running. Sublimasi tajam, bebas desain, kirim seluruh Indonesia.",
   keywords: [
-    "printing jersey kendal dan sekitarnya",
-    "custom jersey kendal dan sekitarnya",
-    "konveksi jersey kendal dan sekitarnya",
-    "bikin jersey kendal",
-    "jersey futsal kendal",
+    "custom jersey",
+    "printing jersey",
+    "konveksi jersey",
+    "bikin jersey custom",
+    "jersey futsal custom",
+    "jersey sepak bola custom",
+    "jersey badminton custom",
+    "jersey basket custom",
+    "jersey running custom",
+    "jersey esports custom",
+    "printing jersey sublimasi",
+    "konveksi apparel olahraga",
     "First Apparel",
-    "custom jersey semarang dan sekitarnya",
-    "fisrt apparel kendal",
   ],
   openGraph: {
     type: "website",
     locale: "id_ID",
     siteName: "First Apparel",
-    title: "First Apparel | Printing Jersey Kendal & Custom Jersey Olahraga",
+    title: "First Apparel | Konveksi & Printing Custom Jersey Olahraga",
     description:
-      "Jasa printing jersey Kendal & konveksi custom jersey futsal, sepak bola, e-sports, dan running. Cetak sublimasi tajam, bebas desain, tanpa minimum order.",
+      "Jasa printing & konveksi custom jersey futsal, sepak bola, badminton, basket, esports, dan running. Sublimasi tajam, bebas desain, kirim seluruh Indonesia.",
   },
   robots: {
     index: true,

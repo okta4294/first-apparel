@@ -46,13 +46,23 @@ export async function generateMetadata({
     return { title: "Katalog Tidak Ditemukan | First Apparel" };
   }
 
+  const rawDescription =
+    item.description?.trim() && item.description.trim() !== "-"
+      ? item.description.trim()
+      : "";
   const description =
-    item.description?.trim() ||
-    `Model custom jersey ${item.title} (${item.category}) dari First Apparel.`;
+    rawDescription.length >= 70
+      ? rawDescription
+      : rawDescription
+        ? `${rawDescription}. Pesan custom jersey ${item.title} (${item.category}) di First Apparel, bebas desain dan kirim seluruh Indonesia.`
+        : `Model custom jersey ${item.title} (${item.category}) dari First Apparel. Bahan dryfit premium, printing sublimasi tajam, bebas desain, kirim seluruh Indonesia.`;
 
   return {
     title: `${item.title} | Katalog First Apparel`,
     description,
+    alternates: {
+      canonical: `/katalog/${item.id}`,
+    },
     openGraph: {
       title: item.title,
       description,

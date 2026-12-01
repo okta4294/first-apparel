@@ -4,11 +4,38 @@ import { Footer } from "@/components/footer";
 import { getSiteSettings, getAllActiveCatalogs } from "@/lib/public-data";
 import { KatalogClient } from "./katalog-client";
 
-export const metadata: Metadata = {
-  title: "Katalog Model Custom Jersey | First Apparel",
-  description:
-    "Pilihan model custom jersey futsal, sepak bola, esports, running, dan jaket tim dari First Apparel. Warna, logo, dan nama pemain bisa disesuaikan.",
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams?: Promise<{ kategori?: string }>;
+}): Promise<Metadata> {
+  const resolved = await (searchParams ?? Promise.resolve({} as { kategori?: string }));
+  const kategori =
+    typeof resolved?.kategori === "string" ? resolved.kategori.trim() : "";
+
+  if (kategori) {
+    const label = kategori
+      .toLowerCase()
+      .replace(/\b\w/g, (char) => char.toUpperCase());
+
+    return {
+      title: `Katalog ${label} Custom | First Apparel`,
+      description: `Pilihan model custom jersey kategori ${label} dari First Apparel. Bahan dryfit premium, printing sublimasi tajam, bebas desain, dan kirim ke seluruh Indonesia.`,
+      alternates: {
+        canonical: "/katalog",
+      },
+    };
+  }
+
+  return {
+    title: "Katalog Model Custom Jersey | First Apparel",
+    description:
+      "Pilihan model custom jersey futsal, sepak bola, badminton, basket, esports, running, dan jaket tim dari First Apparel. Warna, logo, dan nama pemain bebas custom.",
+    alternates: {
+      canonical: "/katalog",
+    },
+  };
+}
 
 export const instant = false;
 

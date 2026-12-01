@@ -15,7 +15,7 @@ export async function proxy(request: NextRequest) {
     if (token && process.env.AUTH_SECRET) {
       try {
         const secret = new TextEncoder().encode(process.env.AUTH_SECRET);
-        await jwtVerify(token, secret);
+        await jwtVerify(token, secret, { algorithms: ["HS256"] });
         isAuthenticated = true;
       } catch {
         isAuthenticated = false;
